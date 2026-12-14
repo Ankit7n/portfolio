@@ -1,10 +1,13 @@
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
+import { useOverlayBackHistory } from "../lib/useOverlayBackHistory";
 
 export default function Nav({ guidesOn = false, onToggleGuides }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeHref, setActiveHref] = useState("");
+
+  useOverlayBackHistory(menuOpen, () => setMenuOpen(false), "nav-menu");
 
   useEffect(() => {
     if (!menuOpen) return undefined;

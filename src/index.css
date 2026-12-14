@@ -602,6 +602,42 @@
   animation: comet-streak 4.2s linear infinite 0.35s;
 }
 
+@keyframes media-scan-move {
+  0% {
+    top: -4px;
+  }
+  100% {
+    top: 100%;
+  }
+}
+
+@keyframes media-progress-step {
+  0% {
+    width: 14%;
+  }
+  35% {
+    width: 54%;
+  }
+  70% {
+    width: 82%;
+  }
+  100% {
+    width: 96%;
+  }
+}
+
+.media-scan-line {
+  animation: media-scan-move 780ms steps(12, end) infinite;
+}
+
+.media-progress-bar {
+  animation: media-progress-step 620ms steps(6, end) infinite;
+}
+
+.media-reticle-spin {
+  animation: hero-orbit-spin 1.4s steps(4, end) infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .blink-step,
@@ -627,8 +663,15 @@
   .about-constellation-signal,
   .about-node-pop,
   .about-comet-streak,
-  .error-jolt {
+  .error-jolt,
+  .media-scan-line,
+  .media-progress-bar,
+  .media-reticle-spin {
     animation: none;
+  }
+
+  .media-progress-bar {
+    width: 100%;
   }
 
   .about-constellation-draw {

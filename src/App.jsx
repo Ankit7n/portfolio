@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Loader from "./components/Loader";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -21,8 +21,46 @@ export default function App() {
   const [guidesOn, setGuidesOn] = useState(false);
   const [workFilterReq, setWorkFilterReq] = useState(null);
   const [motionFilterReq, setMotionFilterReq] = useState(null);
+  const prevHashRef = useRef(
+    typeof window !== "undefined" ? window.location.hash : ""
+  );
 
   const handleLoaderComplete = useCallback(() => setHeroReady(true), []);
+
+  useEffect(() => {
+    if (typeof window === "undefined") return undefined;
+
+    function handleHashPop() {
+      const nextHash = window.location.hash;
+      const hashChanged = nextHash !== prevHashRef.current;
+      prevHashRef.current = nextHash;
+
+      // Only scroll on back/forward if the URL section hash itself changed;
+      // closing a modal leaves the user cleanly at their current scroll offset.
+      if (!hashChanged) return;
+
+      const targetId = nextHash.replace(/^#/, "") || "top";
+      const targetEl = document.getElementById(targetId);
+      if (targetEl) {
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        targetEl.scrollIntoView({
+          behavior: reduced ? "auto" : "smooth",
+          block: "start",
+        });
+      }
+    }
+
+    function handleHashChange() {
+      prevHashRef.current = window.location.hash;
+    }
+
+    window.addEventListener("popstate", handleHashPop);
+    window.addEventListener("hashchange", handleHashChange);
+    return () => {
+      window.removeEventListener("popstate", handleHashPop);
+      window.removeEventListener("hashchange", handleHashChange);
+    };
+  }, []);
 
   const handleJumpSection = useCallback((sectionId, filter) => {
     const nonce = Date.now();
@@ -30,6 +68,12 @@ export default function App() {
       setWorkFilterReq({ filter, nonce });
     } else if (sectionId === "motion" && filter) {
       setMotionFilterReq({ filter, nonce });
+    }
+
+    const nextHash = `#${sectionId}`;
+    if (window.location.hash !== nextHash) {
+      window.history.pushState({ sectionHash: sectionId }, "", nextHash);
+      prevHashRef.current = nextHash;
     }
 
     const el = document.getElementById(sectionId);

@@ -10,6 +10,7 @@ import Modal from "./Modal";
 import ScrambleTitle from "./ScrambleTitle";
 import ErrorStamp from "./ErrorStamp";
 import SearchBar from "./SearchBar";
+import MediaLoader from "./MediaLoader";
 
 function getMotionToolTokens(tools) {
   const parsed = parseToolTokens(tools);
@@ -21,6 +22,14 @@ function MotionModalMedia({ item }) {
   const portraitMode =
     item.orientation === "portrait" ||
     (item.orientation !== "landscape" && isPortrait);
+  const [loadedUrl, setLoadedUrl] = useState("");
+
+  useEffect(() => {
+    if (error || !embedUrl) return undefined;
+    // Safety cap in case a third-party embed delays onload
+    const safetyTimer = window.setTimeout(() => setLoadedUrl(embedUrl), 4500);
+    return () => window.clearTimeout(safetyTimer);
+  }, [embedUrl, error]);
 
   if (error) {
     return (
@@ -33,6 +42,8 @@ function MotionModalMedia({ item }) {
       </div>
     );
   }
+
+  const showVideoLoader = Boolean(embedUrl && loadedUrl !== embedUrl);
 
   return (
     <div className="w-full flex flex-col items-center gap-3">
@@ -47,11 +58,22 @@ function MotionModalMedia({ item }) {
           key={embedUrl}
           src={embedUrl}
           title={item.title}
+          onLoad={() => setLoadedUrl(embedUrl)}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
-          className="absolute inset-0 w-full h-full border-0 block"
+          className={`absolute inset-0 w-full h-full border-0 block ${
+            showVideoLoader ? "opacity-0" : "opacity-100"
+          }`}
         />
+
+        {showVideoLoader && (
+          <MediaLoader
+            label="BUFFERING MOTION REEL"
+            sublabel={`${item.tools}${item.duration ? ` // ${item.duration}` : ""}`}
+            compact={portraitMode}
+          />
+        )}
       </div>
 
       {item.videoUrl && (

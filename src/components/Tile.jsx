@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import BeforeAfterToggle from "./BeforeAfterToggle";
+import MediaLoader from "./MediaLoader";
 
 const MIN_ASPECT = 1 / 1.6;
 const MAX_ASPECT = 16 / 9;
@@ -22,16 +23,27 @@ export default function Tile({
   const isMotion = variant === "motion";
   const videoRef = useRef(null);
   const openBtnRef = useRef(null);
+  const cardImgRef = useRef(null);
   const inViewportRef = useRef(false);
   const activeIntentRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [previewProgress, setPreviewProgress] = useState(0);
   const [previewMode, setPreviewMode] = useState("none"); // "auto" | "hover" | "none"
   const [showBefore, setShowBefore] = useState(false);
+  const [switchingToSrc, setSwitchingToSrc] = useState("");
   const [mobileSpotlit, setMobileSpotlit] = useState(false);
 
   const hasBefore =
     !isMotion && Boolean(item.beforeThumb || item.beforeFull);
+
+  function handleBeforeToggle(nextShowBefore) {
+    if (nextShowBefore === showBefore) return;
+    const nextSrc = nextShowBefore
+      ? item.beforeThumb || item.beforeFull
+      : item.thumb;
+    setSwitchingToSrc(nextSrc || "");
+    setShowBefore(nextShowBefore);
+  }
 
   useEffect(() => {
     if (typeof window === "undefined" || !openBtnRef.current) return undefined;
@@ -237,6 +249,14 @@ export default function Tile({
   const caption = item.category
     ? `${num} / ${item.category} / ${item.tools}`
     : `${num} / ${item.title} / ${item.tools}`;
+  const showCardLoader = Boolean(hasBefore && switchingToSrc && switchingToSrc === imgSrc);
+
+  useLayoutEffect(() => {
+    if (!switchingToSrc || switchingToSrc !== imgSrc) return;
+    if (cardImgRef.current?.complete && cardImgRef.current?.naturalWidth > 0) {
+      setSwitchingToSrc("");
+    }
+  }, [imgSrc, switchingToSrc]);
 
   return (
     <article className="group w-full bg-paper brutal-box brutal-box-interactive overflow-hidden">
@@ -292,17 +312,28 @@ export default function Tile({
         >
           {imgSrc && (
             <img
+              ref={cardImgRef}
+              key={imgSrc}
               src={imgSrc}
               alt={`${item.title}${showBefore ? " (Before)" : ""}`}
               width={imgWidth}
               height={imgHeight}
               loading="lazy"
               decoding="async"
+              onLoad={() => setSwitchingToSrc("")}
+              onError={() => setSwitchingToSrc("")}
               className={`w-full h-full block max-w-full ${
                 useContain
                   ? "object-contain"
                   : "object-cover md:group-hover:scale-[1.04] motion-reduce:md:group-hover:scale-100"
-              }`}
+              } ${showCardLoader ? "opacity-0" : "opacity-100"}`}
+            />
+          )}
+
+          {showCardLoader && (
+            <MediaLoader
+              compact
+              label={showBefore ? "LOADING BEFORE" : "LOADING AFTER"}
             />
           )}
 
@@ -396,7 +427,7 @@ export default function Tile({
         {hasBefore && (
           <BeforeAfterToggle
             showBefore={showBefore}
-            onChange={setShowBefore}
+            onChange={handleBeforeToggle}
             title={item.title}
             size="sm"
           />

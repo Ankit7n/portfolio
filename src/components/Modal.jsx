@@ -1,8 +1,11 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import ErrorStamp from "./ErrorStamp";
+import MediaLoader from "./MediaLoader";
+import { useOverlayBackHistory } from "../lib/useOverlayBackHistory";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+const EDGE_SWIPE_GUARD_PX = 28;
 
 function ModalComparisonToggle({ viewMode, onChange, title, canSplit }) {
   const options = canSplit
@@ -49,8 +52,37 @@ function ModalComparisonToggle({ viewMode, onChange, title, canSplit }) {
   );
 }
 
-function SplitCompare({ item, splitPct, onSplitChange }) {
+function SplitCompare({ item, splitPct, onSplitChange, onAllLoaded, onLoadError }) {
   const stageRef = useRef(null);
+  const afterImgRef = useRef(null);
+  const beforeImgRef = useRef(null);
+  const afterSrc = item.full;
+  const beforeSrc = item.beforeFull || item.beforeThumb;
+  const [loadedPair, setLoadedPair] = useState({ after: false, before: false });
+
+  useLayoutEffect(() => {
+    const afterDone = Boolean(
+      afterImgRef.current?.complete && afterImgRef.current?.naturalWidth > 0
+    );
+    const beforeDone = Boolean(
+      beforeImgRef.current?.complete && beforeImgRef.current?.naturalWidth > 0
+    );
+    setLoadedPair({ after: afterDone, before: beforeDone });
+    if (afterDone && beforeDone) {
+      onAllLoaded?.();
+    }
+  }, [afterSrc, beforeSrc]);
+
+  function markLoaded(side) {
+    setLoadedPair((prev) => {
+      if (prev[side]) return prev;
+      const next = { ...prev, [side]: true };
+      if (next.after && next.before) {
+        onAllLoaded?.();
+      }
+      return next;
+    });
+  }
 
   function updateFromClientX(clientX) {
     if (!stageRef.current) return;
@@ -79,18 +111,26 @@ function SplitCompare({ item, splitPct, onSplitChange }) {
       className="relative max-w-full max-h-full h-full w-auto bg-paper border-2 border-ink overflow-hidden select-none touch-none cursor-ew-resize"
     >
       <img
-        src={item.full}
+        ref={afterImgRef}
+        key={afterSrc}
+        src={afterSrc}
         alt={`${item.title} (After)`}
         width={item.width}
         height={item.height}
+        onLoad={() => markLoaded("after")}
+        onError={() => onLoadError?.()}
         className="w-full h-full object-contain block pointer-events-none"
       />
 
       <img
-        src={item.beforeFull || item.beforeThumb}
+        ref={beforeImgRef}
+        key={beforeSrc}
+        src={beforeSrc}
         alt={`${item.title} (Before)`}
         width={item.beforeWidth || item.width}
         height={item.beforeHeight || item.height}
+        onLoad={() => markLoaded("before")}
+        onError={() => onLoadError?.()}
         style={{ clipPath: `inset(0 ${100 - splitPct}% 0 0)` }}
         className="absolute inset-0 w-full h-full object-contain block pointer-events-none bg-paper"
       />
@@ -142,6 +182,7 @@ export default function Modal({
   const dialogRef = useRef(null);
   const closeBtnRef = useRef(null);
   const jumpInputRef = useRef(null);
+  const stageImgRef = useRef(null);
   const swipeStartRef = useRef(null);
 
   const onCloseRef = useRef(onClose);
@@ -156,8 +197,10 @@ export default function Modal({
   const [jumpInput, setJumpInput] = useState("1");
   const [jumpError, setJumpError] = useState(null);
   const [imgError, setImgError] = useState(false);
+  const [loadedKey, setLoadedKey] = useState("");
 
   const isOpen = activeIndex !== null && activeIndex >= 0 && activeIndex < items.length;
+  useOverlayBackHistory(isOpen, () => onCloseRef.current?.(), "modal");
   const item = isOpen ? items[activeIndex] : null;
   const hasBefore = Boolean(
     !renderMedia && item && (item.beforeFull || item.beforeThumb)
@@ -175,6 +218,17 @@ export default function Modal({
       (item?.split === true || (item?.split !== false && aspectMatches))
   );
 
+  const usingBefore = hasBefore && viewMode === "before";
+  const activeImgSrc = usingBefore
+    ? item?.beforeFull || item?.beforeThumb
+    : item?.full;
+  const loadKey =
+    !isOpen || renderMedia
+      ? ""
+      : `${activeIndex}:${viewMode}:${activeImgSrc || ""}`;
+
+  const assetLoaded = Boolean(!loadKey || loadedKey === loadKey);
+
   useEffect(() => {
     setViewMode("after");
     setSplitPct(50);
@@ -188,6 +242,35 @@ export default function Modal({
   useEffect(() => {
     setImgError(false);
   }, [viewMode]);
+
+  // Mark already-cached images loaded synchronously before paint (0ms, zero flicker)
+  useLayoutEffect(() => {
+    if (!loadKey || viewMode === "split") return;
+    if (
+      stageImgRef.current?.complete &&
+      stageImgRef.current?.naturalWidth > 0
+    ) {
+      setLoadedKey(loadKey);
+    }
+  }, [loadKey, viewMode]);
+
+  // Quietly prefetch adjacent full-res items and current before-layer once ready
+  useEffect(() => {
+    if (!isOpen || renderMedia || !assetLoaded || !item) return;
+    const toPrefetch = [];
+    const beforeLayer = item.beforeFull || item.beforeThumb;
+    if (beforeLayer) toPrefetch.push(beforeLayer);
+    if (items.length > 1) {
+      const nextItem = items[(activeIndex + 1) % items.length];
+      const prevItem = items[(activeIndex - 1 + items.length) % items.length];
+      if (nextItem?.full) toPrefetch.push(nextItem.full);
+      if (prevItem?.full) toPrefetch.push(prevItem.full);
+    }
+    for (const src of toPrefetch) {
+      const preloader = new window.Image();
+      preloader.src = src;
+    }
+  }, [isOpen, renderMedia, assetLoaded, item, items, activeIndex]);
 
   // Body scroll lock & initial focus happen ONLY on open/close so moving mouse never steals input focus
   useEffect(() => {
@@ -283,14 +366,17 @@ export default function Modal({
     ? `${indexLabel} / ${item.category} / ${item.tools}`
     : `${indexLabel} / ${item.tools}`;
 
-  const usingBefore = hasBefore && viewMode === "before";
-  const activeImgSrc = usingBefore
-    ? item.beforeFull || item.beforeThumb
-    : item.full;
   const activeImgWidth =
     usingBefore && item.beforeWidth ? item.beforeWidth : item.width;
   const activeImgHeight =
     usingBefore && item.beforeHeight ? item.beforeHeight : item.height;
+  const showMediaLoader = Boolean(!renderMedia && !imgError && !assetLoaded);
+  const modalLoaderLabel =
+    viewMode === "before"
+      ? "SYNCING LAYER // BEFORE"
+      : viewMode === "split"
+        ? "ALIGNING SPLIT COMPARE"
+        : "FETCHING FULL-RES";
 
   return (
     <div
@@ -336,6 +422,14 @@ export default function Modal({
               return;
             }
             const t = event.touches[0];
+            // Leave outer left/right screen edges free for Android/iOS OS back gesture
+            if (
+              t.clientX <= EDGE_SWIPE_GUARD_PX ||
+              t.clientX >= window.innerWidth - EDGE_SWIPE_GUARD_PX
+            ) {
+              swipeStartRef.current = null;
+              return;
+            }
             swipeStartRef.current = { x: t.clientX, y: t.clientY };
           }}
           onTouchEnd={(event) => {
@@ -373,18 +467,33 @@ export default function Modal({
             />
           ) : canSplit && viewMode === "split" ? (
             <SplitCompare
+              key={`${item.file || item.title}-split`}
               item={item}
               splitPct={splitPct}
               onSplitChange={setSplitPct}
+              onAllLoaded={() => setLoadedKey(loadKey)}
+              onLoadError={() => setImgError(true)}
             />
           ) : (
             <img
+              ref={stageImgRef}
+              key={activeImgSrc}
               src={activeImgSrc}
               alt={`${item.title}${usingBefore ? " (Before)" : ""}`}
               width={activeImgWidth}
               height={activeImgHeight}
+              onLoad={() => setLoadedKey(loadKey)}
               onError={() => setImgError(true)}
-              className="max-w-full max-h-full w-auto h-auto object-contain block"
+              className={`max-w-full max-h-full w-auto h-auto object-contain block ${
+                showMediaLoader ? "opacity-0" : "opacity-100"
+              }`}
+            />
+          )}
+
+          {showMediaLoader && (
+            <MediaLoader
+              label={modalLoaderLabel}
+              sublabel={`${item.tools} // ${indexLabel}`}
             />
           )}
         </div>
