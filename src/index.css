@@ -1,0 +1,655 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #F2F0E6;
+  --color-ink: #0A0A0A;
+  --color-accent: #FFE600;
+  --color-soft: #E4E1D3;
+  --font-display: "Black Ops One", sans-serif;
+  --font-mono: "Space Mono", monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+  }
+
+  @keyframes moon-shine-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.07);
+    filter: brightness(1.16);
+  }
+}
+
+.about-moon-shine {
+  animation: moon-shine-pulse 2.6s steps(6, end) infinite;
+}
+
+.about-rays-spin {
+  animation: hero-orbit-spin 28s linear infinite;
+}
+
+.about-rays-spin-fast {
+  animation: hero-orbit-spin 12s linear infinite;
+}
+
+@keyframes star-twinkle-step {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.about-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle-step 1.8s steps(3, end) infinite;
+}
+
+.about-star-twinkle-alt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle-step 2.4s steps(3, end) infinite 0.7s;
+}
+
+@keyframes constellation-draw {
+  0% {
+    stroke-dashoffset: 380;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes constellation-signal {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes star-node-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes comet-streak {
+  0% {
+    opacity: 0;
+    transform: translate3d(-90px, -28px, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0;
+    transform: translate3d(250px, 78px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(250px, 78px, 0);
+  }
+}
+
+@keyframes error-jolt {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.error-jolt {
+  animation: error-jolt 240ms steps(4, end) both;
+}
+
+.about-constellation-draw {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: constellation-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.about-constellation-signal {
+  stroke-dasharray: 12 78;
+  animation: constellation-signal 2.6s linear infinite;
+}
+
+.about-node-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: star-node-pop 160ms steps(3, end) forwards;
+}
+
+.about-comet-streak {
+  opacity: 0;
+  animation: comet-streak 4.2s linear infinite 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    background-image:
+      linear-gradient(to right, rgba(10, 10, 10, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10, 10, 10, 0.045) 1px, transparent 1px);
+    background-size: 32px 32px;
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    overflow-x: clip;
+  }
+
+  img,
+  video,
+  iframe {
+    max-width: 100%;
+  }
+
+  *:focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+}
+
+.brutal-border {
+  border: 2px solid var(--color-ink);
+}
+
+.brutal-border-b {
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.brutal-border-y {
+  border-top: 2px solid var(--color-ink);
+  border-bottom: 2px solid var(--color-ink);
+}
+
+.brutal-box {
+  border: 2px solid var(--color-ink);
+  box-shadow: 4px 4px 0 var(--color-ink);
+}
+
+@media (min-width: 640px) {
+  .brutal-border {
+    border-width: 3px;
+  }
+
+  .brutal-border-b {
+    border-bottom-width: 3px;
+  }
+
+  .brutal-border-y {
+    border-top-width: 3px;
+    border-bottom-width: 3px;
+  }
+
+  .brutal-box {
+    border-width: 3px;
+    box-shadow: 5px 5px 0 var(--color-ink);
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .brutal-box-interactive:hover {
+    transform: translate(3px, 3px);
+    box-shadow: 2px 2px 0 var(--color-ink);
+  }
+}
+
+.brutal-box-interactive:active {
+  transform: translate(5px, 5px);
+  box-shadow: 0 0 0 var(--color-ink);
+}
+
+.wrap-anywhere {
+  overflow-wrap: anywhere;
+}
+
+@keyframes marquee-ltr {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-ltr 25s linear infinite;
+}
+
+.marquee-wrapper:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@keyframes blink-step {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.blink-step {
+  animation: blink-step 1s steps(2, end) infinite;
+}
+
+@keyframes stamp-snap {
+  0% {
+    transform: translateY(16px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.stamp-snap {
+  animation: stamp-snap 220ms steps(4, end) both;
+}
+
+@keyframes modal-snap {
+  0% {
+    transform: translate(6px, 6px);
+  }
+  100% {
+    transform: translate(0, 0);
+  }
+}
+
+.modal-snap {
+  animation: modal-snap 110ms steps(3, end) both;
+}
+
+@keyframes reveal-snap {
+  0% {
+    transform: translateY(18px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}
+
+.reveal-block {
+  visibility: hidden;
+}
+
+.reveal-block.is-visible {
+  visibility: visible;
+  animation: reveal-snap 220ms steps(5, end) both;
+}
+
+@keyframes line-draw {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.reveal-line {
+  transform-origin: left;
+  transform: scaleX(0);
+}
+
+.reveal-line.is-visible {
+  animation: line-draw 300ms steps(8, end) forwards;
+}
+
+@keyframes logo-jolt {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  33% {
+    transform: translate(-2px, -2px) rotate(-3deg);
+  }
+  66% {
+    transform: translate(2px, 1px) rotate(2deg);
+  }
+  100% {
+    transform: translate(2px, 2px) rotate(0deg);
+  }
+}
+
+.logo-brutal {
+  border: 2px solid transparent;
+}
+
+.logo-brutal:hover,
+.logo-brutal:focus-visible {
+  background-color: var(--color-accent);
+  border-color: var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  animation: logo-jolt 220ms steps(4, end) forwards;
+}
+
+.hero-letter {
+  display: inline-block;
+  cursor: default;
+}
+
+.hero-letter:hover {
+  background-color: var(--color-accent);
+  transform: translate(-2px, -6px);
+  box-shadow: 4px 4px 0 var(--color-ink);
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes curtain-top {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(-100%);
+  }
+}
+
+@keyframes curtain-bottom {
+  0% {
+    transform: translateY(0);
+  }
+  100% {
+    transform: translateY(100%);
+  }
+}
+
+@keyframes work-bg-drift {
+  0% {
+    transform: scale(1.06) translate3d(-1.5%, -1.5%, 0);
+  }
+  50% {
+    transform: scale(1.12) translate3d(1.5%, 1%, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-1%, 1.5%, 0);
+  }
+}
+
+.work-bg-drift {
+  animation: work-bg-drift 14s linear infinite alternate;
+}
+
+@keyframes hero-orbit-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes hero-orbit-counter {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+
+.hero-orbit-spin {
+  animation: hero-orbit-spin 26s linear infinite;
+}
+
+.hero-orbit-counter {
+  animation: hero-orbit-counter 26s linear infinite;
+}
+
+.hero-orbit-spin-rev {
+  animation: hero-orbit-counter 20s linear infinite;
+}
+
+.hero-orbit-counter-rev {
+  animation: hero-orbit-spin 20s linear infinite;
+}
+
+.moon-skill-orbit {
+  --orbit-r: 120px;
+}
+
+@media (min-width: 640px) {
+  .moon-skill-orbit {
+    --orbit-r: 188px;
+  }
+}
+
+.loader-curtain-top {
+  animation: curtain-top 240ms steps(6, end) forwards;
+}
+
+.loader-curtain-bottom {
+  animation: curtain-bottom 240ms steps(6, end) forwards;
+}
+
+@keyframes moon-shine-pulse {
+  0%,
+  100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.07);
+    filter: brightness(1.16);
+  }
+}
+
+.about-moon-shine {
+  animation: moon-shine-pulse 2.6s steps(6, end) infinite;
+}
+
+.about-rays-spin {
+  animation: hero-orbit-spin 28s linear infinite;
+}
+
+.about-rays-spin-fast {
+  animation: hero-orbit-spin 12s linear infinite;
+}
+
+@keyframes star-twinkle-step {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.75);
+  }
+}
+
+.about-star-twinkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle-step 1.8s steps(3, end) infinite;
+}
+
+.about-star-twinkle-alt {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: star-twinkle-step 2.4s steps(3, end) infinite 0.7s;
+}
+
+@keyframes constellation-draw {
+  0% {
+    stroke-dashoffset: 380;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes constellation-signal {
+  0% {
+    stroke-dashoffset: 180;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes star-node-pop {
+  0% {
+    opacity: 0;
+    transform: scale(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes comet-streak {
+  0% {
+    opacity: 0;
+    transform: translate3d(-90px, -28px, 0);
+  }
+  12% {
+    opacity: 1;
+  }
+  38% {
+    opacity: 0;
+    transform: translate3d(250px, 78px, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(250px, 78px, 0);
+  }
+}
+
+@keyframes error-jolt {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  40% {
+    transform: translateX(5px);
+  }
+  60% {
+    transform: translateX(-3px);
+  }
+  80% {
+    transform: translateX(3px);
+  }
+}
+
+.error-jolt {
+  animation: error-jolt 240ms steps(4, end) both;
+}
+
+.about-constellation-draw {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: constellation-draw 520ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.about-constellation-signal {
+  stroke-dasharray: 12 78;
+  animation: constellation-signal 2.6s linear infinite;
+}
+
+.about-node-pop {
+  transform-box: fill-box;
+  transform-origin: center;
+  opacity: 0;
+  animation: star-node-pop 160ms steps(3, end) forwards;
+}
+
+.about-comet-streak {
+  opacity: 0;
+  animation: comet-streak 4.2s linear infinite 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track,
+  .blink-step,
+  .stamp-snap,
+  .modal-snap,
+  .reveal-block.is-visible,
+  .reveal-line.is-visible,
+  .logo-brutal:hover,
+  .logo-brutal:focus-visible,
+  .loader-curtain-top,
+  .loader-curtain-bottom,
+  .work-bg-drift,
+  .hero-orbit-spin,
+  .hero-orbit-counter,
+  .hero-orbit-spin-rev,
+  .hero-orbit-counter-rev,
+  .about-moon-shine,
+  .about-rays-spin,
+  .about-rays-spin-fast,
+  .about-star-twinkle,
+  .about-star-twinkle-alt,
+  .about-constellation-draw,
+  .about-constellation-signal,
+  .about-node-pop,
+  .about-comet-streak,
+  .error-jolt {
+    animation: none;
+  }
+
+  .about-constellation-draw {
+    stroke-dashoffset: 0;
+  }
+
+  .about-node-pop {
+    opacity: 1;
+    transform: none;
+  }
+
+  .hero-letter:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .reveal-block {
+    visibility: visible;
+  }
+
+  .reveal-line {
+    transform: scaleX(1);
+  }
+}

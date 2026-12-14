@@ -1,0 +1,26 @@
+{
+  "name": "ankit-portfolio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "vite build",
+    "preview": "vite preview",
+    "images": "node scripts/process-images.mjs",
+    "motion": "node scripts/process-motion.mjs",
+    "save-draft": "node scripts/git-sync.mjs draft",
+    "go-live": "node scripts/git-sync.mjs live"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "sharp": "^0.35.6",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.2.0"
+  }
+}

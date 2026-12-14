@@ -1,0 +1,167 @@
+export const motion = [
+  {
+    id: "building-man-preview",
+    title: "3D PARALLAX CITYSCAPE & TRACKING TRANSITION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Documentary-style 3D tracking wipe transitioning from an elevated cityscape scene behind a foreground tree occluder into an animated ink-reveal map. Built with null-parented 35mm camera rigs, inverted Alpha Track Mattes, Luma Matte ink time-remapping, and Depth of Field blur. (Practice study inspired by Vane Motion)",
+    orientation: "landscape",
+    poster: "/work/motion/building-man-preview.jpg?v=64b42aa8",
+    preview: "/work/motion/building-man-preview.mp4?v=7a8f81f9",
+    videoUrl: "https://youtu.be/awQmrVzsSPo?si=VBeipwSr9oBGsGto",
+  },
+  {
+    id: "audio-ui-preview",
+    title: "APPLE UI STYLE — SHAPE MORPHING & MICRO-INTERACTIONS",
+    tools: "AFTER EFFECTS",
+    description:
+      "Vertical Apple-inspired UI motion reel built around fluid, continuous shape morphing. Animated unlinked X/Y rectangle paths and corner roundness to transition seamlessly between a stopwatch timer, interactive search bar, audio wave list, and emoji comment drawer. Executed with spring bounce expressions, Alpha Track Matte masking, Typewriter text reveals, blurred mesh gradients, and voiceover-synced pacing. (Practice study inspired by Editwithtrix)",
+    orientation: "portrait",
+    poster: "/work/motion/audio-ui-preview.jpg?v=442a2d97",
+    preview: "/work/motion/audio-ui-preview.mp4?v=8a03cc26",
+    videoUrl: "https://youtu.be/bNprjk80rlo?si=BxTVlb_aUYzJZzti",
+  },
+  {
+    id: "calender-preview",
+    title: "SAAS PROMO & MODULAR UI GRID ANIMATION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Modern SaaS product promo animation built in After Effects with a modular, reusable pre-comp architecture. Executed multi-null 3D camera pushes and lateral pans across a vector calendar UI, synchronized shape-morphing Alpha Track Matte reveals, word-by-word Range Selector kinetic typography, Trim Paths animated showcase grids, and subtle Fisheye Warp lens distortion. (Practice study inspired by Vane Motion)",
+    orientation: "landscape",
+    poster: "/work/motion/calender-preview.jpg?v=c131ea0d",
+    preview: "/work/motion/calender-preview.mp4?v=ef2f5baa",
+    videoUrl: "https://youtu.be/8YkwGnZhKdQ?si=h90s8kZ00saSubuF",
+  },
+  {
+    id: "card-watch-ui-preview",
+    title: "APPLE WALLET, DELIVERY TRACKER & 3D WATCH UI",
+    tools: "AFTER EFFECTS",
+    description:
+      "Three-part Apple UI product showcase combining stacked Apple Wallet card animations with a glowing Trim Paths loading bar, a live delivery route tracker card, and a parametric shape-morphing 3D Apple Watch (.glb) product card with gradient CTA button. Built with spring bounce expressions, Bevel/Satin/Inner Glow layer styles, and Track Matte containment. (Practice study inspired by Editwithtrix)",
+    orientation: "landscape",
+    poster: "/work/motion/card-watch-ui-preview.jpg?v=9d7f0710",
+    preview: "/work/motion/card-watch-ui-preview.mp4?v=4a43ff2a",
+    videoUrl: "https://youtu.be/bNprjk80rlo?si=-odrEFzj2Xaw4qz_",
+  },
+  {
+    id: "edvard-eunch-preview",
+    title: "2.5D RETRO COLLAGE & ARTWORK REEL",
+    tools: "AFTER EFFECTS // PHOTOSHOP",
+    description:
+      "Vertical 2.5D animated storytelling reel transforming classic artwork and historical imagery into a multi-scene retro collage. Built by separating character limbs and landscapes in Photoshop, rigging 3D null camera pushes and Z-rotations, animating loopOut() expression joint movements, Linear Wipe and iris Alpha Matte transitions, and voiceover-synced Range Selector kinetic typography. (Practice study inspired by Vane Motion / Earn.edits style)",
+    orientation: "portrait",
+    poster: "/work/motion/edvard-eunch-preview.jpg?v=e73e3b96",
+    preview: "/work/motion/edvard-eunch-preview.mp4?v=80041da1",
+    videoUrl: "https://youtu.be/kCKyvKJ1j1Q?si=YLIEyDMRnNvKO1rS",
+  },
+  {
+    id: "jet-preview",
+    title: "VOX-STYLE JET MATCH CUT TRANSITION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Editorial explainer match-cut transition morphing a realistic tarmac JET into a hand-drawn sketch illustration mid-zoom. Crafted with null-driven scale speed ramping, Multiply blend mode edge-matching via Levels, CC Repetile runway motion, and 15fps Posterize Time stop-motion styling. (Practice study inspired by Vane Motion)",
+    orientation: "landscape",
+    poster: "/work/motion/jet-preview.jpg?v=464a628e",
+    preview: "/work/motion/jet-preview.mp4?v=9b0812bc",
+    videoUrl: "https://youtu.be/XswQki7X35w?si=6Q6dh1z3rg4kiHwo",
+  },
+  {
+    id: "drake-preview",
+    title: "SPOTIFY ARTIST PROFILE & 3D CARD MOTION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Creator Oly-inspired music artist promo animation featuring 3D null-rigged camera pans, layered gradient cards, a Trim Paths custom Spotify logo reveal, rotated 3D album profile cards, and Wave Warp equalizer backdrops. Styled with Lumetri Color grading, Inner Glow and Bevel/Emboss cutout highlights, Difference blend typography, and subtle film grain. (Practice study inspired by Editwithtrix)",
+    orientation: "portrait",
+    poster: "/work/motion/drake-preview.jpg?v=204fac7b",
+    preview: "/work/motion/drake-preview.mp4?v=1e89b536",
+    videoUrl: "https://youtu.be/tGr60NfSmvY?si=VBs33Jy8e6J8sf-p",
+  },
+  {
+    id: "whatsapp-news1-preview",
+    title: "WHATSAPP CALLER SAFETY — UI FEATURE MOTION",
+    tools: "AFTER EFFECTS // ILLUSTRATOR",
+    description:
+      "Product UI motion study recreating WhatsApp's unknown-caller safety announcement animation. Built clean mobile call-screen UI vectors, circular avatar masking, angled 'NEW' badge pop-in physics, upward swipe-chevron motion loops, and smooth element reveals matching official product-launch motion design.",
+    orientation: "portrait",
+    poster: "/work/motion/whatsapp-news1-preview.jpg?v=fbe7a728",
+    preview: "/work/motion/whatsapp-news1-preview.mp4?v=b5769a7b",
+    videoUrl: "https://youtu.be/pYIlGgGaFTE?si=Jl27huPYyTqE_UXw",
+  },
+  {
+    id: "message-ui-preview",
+    title: "APPLE MAPS HIGHWAY & IMESSAGE CHAT UI MOTION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Two-part Apple ecosystem UI sequence pairing a top-down looping Motion Tile highway and parented Memoji location pin with interactive Bezier-edited iMessage chat bubbles. Executed with dashed stroke path animations, corner-anchored spring bounce reveals, word-ramp text animations, and blur-ramp labels. (Practice study inspired by Editwithtrix)",
+    orientation: "landscape",
+    poster: "/work/motion/message-ui-preview.jpg?v=f1fbd852",
+    preview: "/work/motion/message-ui-preview.mp4?v=acde31a9",
+    videoUrl: "https://youtu.be/M3OYLNGyig8?si=lijSjjKj3o9pcOQs",
+  },
+  {
+    id: "nintendo-preview",
+    title: "NINTENDO & HANAFUDA HISTORY REEL",
+    tools: "AFTER EFFECTS // PHOTOSHOP",
+    description:
+      "2.5D historical storytelling reel exploring Nintendo's origins from 1889 Hanafuda cards to modern gaming. Crafted with Photoshop layer cutouts, 3D parallax camera movement, vintage paper textures, and kinetic text animations. (Practice study inspired by noframe53)",
+    orientation: "portrait",
+    poster: "/work/motion/nintendo-preview.jpg?v=a6e76b87",
+    preview: "/work/motion/nintendo-preview.mp4?v=beb0cb14",
+    videoUrl: "https://youtu.be/bTqDvRrGTgE?si=iuDR1B4cjQrwkMeZ",
+  },
+  {
+    id: "sword-transation-preview",
+    title: "3D Z-PUSH SWORD ALPHA MATTE TRANSITION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Cinematic forward Z-axis camera push passing directly through a foreground sword blade into a warrior scene. Executed using multi-depth 3D parallax layers, Alpha Track Mattes, feathered ellipse masking, adjustment-layer render separation, and Graph Editor speed curves. (Practice study inspired by Vane Motion)",
+    orientation: "landscape",
+    poster: "/work/motion/sword-transation-preview.jpg?v=0457f6c1",
+    preview: "/work/motion/sword-transation-preview.mp4?v=efea5267",
+    videoUrl: "https://youtu.be/Xp9Xp8SNE9c?si=0qMOV2bfhoUZIeXA",
+  },
+  {
+    id: "vintage-photo-preview",
+    title: "3D VINTAGE PHOTO FRAME PULL-BACK TRANSITION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Continuous backward 3D camera pull-out transitioning from a full-screen depth-of-field scene into a framed vintage photograph. Built with nested 3D compositions, overlapping null camera rigs, custom directional frame shadows, and animated Tritone sepia color grading. (Practice study inspired by Vane Motion)",
+    orientation: "landscape",
+    poster: "/work/motion/vintage-photo-preview.jpg?v=1f150907",
+    preview: "/work/motion/vintage-photo-preview.mp4?v=eed81d80",
+    videoUrl: "https://youtu.be/5eEj5MKp6uY?si=Ge4awS5niW9vJYxQ",
+  },
+  {
+    id: "deepseek-preview",
+    title: "AI APPS & APP STORE UI TRANSITION MOTION",
+    tools: "AFTER EFFECTS",
+    description:
+      "Clean tech promo animation transitioning from layered Wave Warp liquid backgrounds and curved logo motion into a 3D-tilted iOS App Store comparison UI (DeepSeek and ChatGPT). Executed with 50mm null camera rigs, Track Matte card containment, animated Mask Expansion reveals, and subtle Deep Glow and noise finishing. (Practice study inspired by Editwithtrix)",
+    orientation: "portrait",
+    poster: "/work/motion/deepseek-preview.jpg?v=1744c8a3",
+    preview: "/work/motion/deepseek-preview.mp4?v=f6579b55",
+    videoUrl: "https://youtu.be/j5z0f4935go?si=nVouyKYamR_EmpoU",
+  },
+  {
+    id: "indian-railway-preview",
+    title: "INDIAN RAILWAYS HISTORY — DOCUMENTARY REEL",
+    tools: "PREMIERE PRO",
+    description:
+      "Historical documentary-style vertical reel edited in Adobe Premiere Pro exploring the colonial-era economics of Indian Railways. Built with vintage parchment textures, feathered edge-blended archival cutouts, Luma Matte ink-splash map reveals, curved Bezier motion-path money animations, Morph Cut weighing-scale transitions, custom vignettes, and layered sound design. (Practice study inspired by Edit with Panda)",
+    orientation: "portrait",
+    poster: "/work/motion/indian-railway-preview.jpg?v=7d3e7935",
+    preview: "/work/motion/indian-railway-preview.mp4?v=d4f54863",
+    videoUrl: "https://youtu.be/GtXg-EjdIqQ?si=NE9SgKXnW8wRNPhU",
+  },
+  {
+    id: "thar-preview",
+    title: "FINANCE EXPLAINER REEL",
+    tools: "PREMIERE PRO",
+    description:
+      "Fast-paced vertical personal finance reel breaking down car affordability rules in Adobe Premiere Pro. Executed with masked rolling price-counter typography and Directional Blur, Turbulent Displace dotted backgrounds, split-screen talking-head framing, bold color-coded kinetic callouts, and cash-register/whoosh SFX layering. (Practice study inspired by Edit with Panda)",
+    orientation: "portrait",
+    poster: "/work/motion/thar-preview.jpg?v=9faff64a",
+    preview: "/work/motion/thar-preview.mp4?v=a9362394",
+    videoUrl: "https://youtu.be/qK8GGFiiCAw?si=Y6gueEik8MVC8lAD",
+  },
+];

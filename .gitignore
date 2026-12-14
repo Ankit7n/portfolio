@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+
+# Raw image exports (kept local, processed into full/ and thumb/)
+public/work/design/original/*
+!public/work/design/original/.gitkeep
+
+# Logs and OS files
+*.log
+.DS_Store
+Thumbs.db
+.env*
+.vercel
