@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { site } from "../data/site";
 import { useInView } from "../lib/useInView";
 import { useStudioClock } from "../lib/useStudioClock";
+import { prefetchResume } from "../lib/resumeCache";
 import ScrambleTitle from "./ScrambleTitle";
 import StudioClockBadge from "./StudioClockBadge";
 import ErrorStamp from "./ErrorStamp";
@@ -73,7 +74,7 @@ function CopyIcon() {
   );
 }
 
-export default function Contact() {
+export default function Contact({ onOpenResume }) {
   const { number, title, eyebrow, email, topics = [], linkedin, github } =
     site.contact;
   const { statusChip } = site.hero;
@@ -636,14 +637,15 @@ export default function Contact() {
               <span className="text-xs font-bold uppercase tracking-[0.1em] text-ink">
                 {resumeLink.label}
               </span>
-              <a
-                href={resumeLink.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`bg-accent hover:bg-soft ${actionRowLinkClass}`}
+              <button
+                type="button"
+                onMouseEnter={() => prefetchResume(resumeLink.href)}
+                onFocus={() => prefetchResume(resumeLink.href)}
+                onClick={(e) => onOpenResume?.(e.currentTarget)}
+                className={`bg-accent hover:bg-soft cursor-pointer ${actionRowLinkClass}`}
               >
                 PDF ↗
-              </a>
+              </button>
             </div>
           </div>
         </div>

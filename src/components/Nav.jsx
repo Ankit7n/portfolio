@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { site } from "../data/site";
 import { useOverlayBackHistory } from "../lib/useOverlayBackHistory";
+import { prefetchResume } from "../lib/resumeCache";
 
-export default function Nav({ guidesOn = false, onToggleGuides }) {
+export default function Nav({ guidesOn = false, onToggleGuides, onOpenResume }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeHref, setActiveHref] = useState("");
@@ -100,14 +101,15 @@ export default function Nav({ guidesOn = false, onToggleGuides }) {
           >
             GUIDES
           </button>
-          <a
-            href={site.resumeLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-accent text-ink text-xs font-bold tracking-[0.12em] uppercase px-4 min-h-[44px] inline-flex items-center brutal-box brutal-box-interactive"
+          <button
+            type="button"
+            onMouseEnter={() => prefetchResume(site.resumeLink.href)}
+            onFocus={() => prefetchResume(site.resumeLink.href)}
+            onClick={(e) => onOpenResume?.(e.currentTarget)}
+            className="bg-accent text-ink text-xs font-bold tracking-[0.12em] uppercase px-4 min-h-[44px] inline-flex items-center brutal-box brutal-box-interactive cursor-pointer"
           >
             {site.resumeLink.label}
-          </a>
+          </button>
         </div>
 
         <div className="flex md:hidden items-center gap-2.5">
@@ -120,14 +122,18 @@ export default function Nav({ guidesOn = false, onToggleGuides }) {
           >
             {menuOpen ? "CLOSE" : "MENU"}
           </button>
-          <a
-            href={site.resumeLink.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="bg-accent text-ink text-xs font-bold tracking-[0.12em] uppercase px-3.5 min-h-[44px] inline-flex items-center brutal-box brutal-box-interactive"
+          <button
+            type="button"
+            onMouseEnter={() => prefetchResume(site.resumeLink.href)}
+            onFocus={() => prefetchResume(site.resumeLink.href)}
+            onClick={(e) => {
+              setMenuOpen(false);
+              onOpenResume?.(e.currentTarget);
+            }}
+            className="bg-accent text-ink text-xs font-bold tracking-[0.12em] uppercase px-3.5 min-h-[44px] inline-flex items-center brutal-box brutal-box-interactive cursor-pointer"
           >
             {site.resumeLink.label}
-          </a>
+          </button>
         </div>
       </nav>
 

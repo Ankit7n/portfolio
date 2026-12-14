@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { site } from "./data/site";
+import { prefetchResume } from "./lib/resumeCache";
 import Loader from "./components/Loader";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
@@ -15,17 +17,33 @@ import Footer from "./components/Footer";
 import StudioGuides from "./components/StudioGuides";
 import CrosshairCursor from "./components/CrosshairCursor";
 import MobileDock from "./components/MobileDock";
+import ResumeModal from "./components/ResumeModal";
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false);
   const [guidesOn, setGuidesOn] = useState(false);
   const [workFilterReq, setWorkFilterReq] = useState(null);
   const [motionFilterReq, setMotionFilterReq] = useState(null);
+  const [resumeOpen, setResumeOpen] = useState(false);
+  const [resumeOpenerEl, setResumeOpenerEl] = useState(null);
   const prevHashRef = useRef(
     typeof window !== "undefined" ? window.location.hash : ""
   );
 
   const handleLoaderComplete = useCallback(() => setHeroReady(true), []);
+
+  const handleOpenResume = useCallback((opener) => {
+    setResumeOpenerEl(opener || null);
+    setResumeOpen(true);
+  }, []);
+
+  useEffect(() => {
+    if (!heroReady) return undefined;
+    const timer = window.setTimeout(() => {
+      prefetchResume(site.resumeLink.href);
+    }, 1400);
+    return () => window.clearTimeout(timer);
+  }, [heroReady]);
 
   useEffect(() => {
     if (typeof window === "undefined") return undefined;
@@ -94,6 +112,7 @@ export default function App() {
       <Nav
         guidesOn={guidesOn}
         onToggleGuides={() => setGuidesOn((prev) => !prev)}
+        onOpenResume={handleOpenResume}
       />
       <main className="flex-1">
         <Hero ready={heroReady} />
@@ -107,10 +126,15 @@ export default function App() {
           <Education />
         </div>
         <AlsoBuilt />
-        <Contact />
+        <Contact onOpenResume={handleOpenResume} />
       </main>
       <Footer />
       <MobileDock />
+      <ResumeModal
+        isOpen={resumeOpen}
+        onClose={() => setResumeOpen(false)}
+        openerEl={resumeOpenerEl}
+      />
     </div>
   );
 }
