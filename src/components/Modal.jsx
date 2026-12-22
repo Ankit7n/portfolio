@@ -34,13 +34,13 @@ function ModalComparisonToggle({ viewMode, onChange, title, canSplit }) {
             disabled={active}
             aria-pressed={active}
             onClick={() => onChange(opt.id)}
-            className={`px-3 text-[11px] tracking-[0.08em] inline-flex items-center font-bold uppercase min-h-[44px] ${
+            className={`tab-wipe ${opt.id === "before" ? "tab-wipe-dark " : ""}px-3 text-[11px] tracking-[0.08em] inline-flex items-center font-bold uppercase min-h-[44px] ${
               idx < options.length - 1 ? "border-r-2 border-ink" : ""
             } ${
               active
                 ? opt.id === "before"
-                  ? "bg-ink text-accent cursor-default"
-                  : "bg-accent text-ink cursor-default"
+                  ? "is-active bg-ink text-accent cursor-default"
+                  : "is-active bg-accent text-ink cursor-default"
                 : "bg-paper text-ink hover:bg-soft cursor-pointer"
             }`}
           >

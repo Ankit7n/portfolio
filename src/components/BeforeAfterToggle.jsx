@@ -20,9 +20,9 @@ export default function BeforeAfterToggle({
         disabled={showBefore}
         aria-pressed={showBefore}
         onClick={() => onChange(true)}
-        className={`${textPadding} inline-flex items-center font-bold uppercase border-r-2 border-ink min-h-[44px] ${
+        className={`tab-wipe tab-wipe-dark ${textPadding} inline-flex items-center font-bold uppercase border-r-2 border-ink min-h-[44px] ${
           showBefore
-            ? "bg-ink text-accent cursor-default"
+            ? "is-active bg-ink text-accent cursor-default"
             : "bg-paper text-ink hover:bg-soft cursor-pointer"
         }`}
       >
@@ -33,9 +33,9 @@ export default function BeforeAfterToggle({
         disabled={!showBefore}
         aria-pressed={!showBefore}
         onClick={() => onChange(false)}
-        className={`${textPadding} inline-flex items-center font-bold uppercase min-h-[44px] ${
+        className={`tab-wipe ${textPadding} inline-flex items-center font-bold uppercase min-h-[44px] ${
           !showBefore
-            ? "bg-accent text-ink cursor-default"
+            ? "is-active bg-accent text-ink cursor-default"
             : "bg-paper text-ink hover:bg-soft cursor-pointer"
         }`}
       >

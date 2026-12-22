@@ -74,7 +74,7 @@ function CopyIcon() {
   );
 }
 
-export default function Contact({ onOpenResume }) {
+export default function Contact({ onOpenResume, externalTopicReq }) {
   const { number, title, eyebrow, email, topics = [], linkedin, github } =
     site.contact;
   const { statusChip } = site.hero;
@@ -91,6 +91,12 @@ export default function Contact({ onOpenResume }) {
   const [copiedMode, setCopiedMode] = useState(""); // "" | "email" | "brief"
   const [dispatchedVia, setDispatchedVia] = useState(""); // "" | "CHECKING_MAIL" | "MAIL_OPENED" | "GMAIL"
   const [dispatchError, setDispatchError] = useState(null);
+
+  useEffect(() => {
+    if (!externalTopicReq?.topic) return;
+    setSelectedTopic(externalTopicReq.topic);
+    setDispatchError(null);
+  }, [externalTopicReq]);
 
   useEffect(() => {
     return () => {
@@ -376,9 +382,9 @@ export default function Contact({ onOpenResume }) {
                           setSelectedTopic(active ? "" : topic);
                           if (dispatchError) setDispatchError(null);
                         }}
-                        className={`px-3 min-h-[44px] border-2 border-ink text-[11px] font-bold uppercase tracking-[0.08em] cursor-pointer ${
+                        className={`tab-wipe px-3 min-h-[44px] border-2 border-ink text-[11px] font-bold uppercase tracking-[0.08em] cursor-pointer ${
                           active
-                            ? "bg-accent text-ink shadow-[2px_2px_0_#0A0A0A]"
+                            ? "is-active bg-accent text-ink shadow-[2px_2px_0_#0A0A0A]"
                             : "bg-paper hover:bg-soft text-ink"
                         }`}
                       >
@@ -391,9 +397,9 @@ export default function Contact({ onOpenResume }) {
                     type="button"
                     aria-pressed={isCustomMode}
                     onClick={handleSelectCustomMode}
-                    className={`px-3 min-h-[44px] border-2 border-ink text-[11px] font-bold uppercase tracking-[0.08em] cursor-pointer ${
+                    className={`tab-wipe px-3 min-h-[44px] border-2 border-ink text-[11px] font-bold uppercase tracking-[0.08em] cursor-pointer ${
                       isCustomMode
-                        ? "bg-accent text-ink shadow-[2px_2px_0_#0A0A0A]"
+                        ? "is-active bg-accent text-ink shadow-[2px_2px_0_#0A0A0A]"
                         : "bg-paper hover:bg-soft text-ink"
                     }`}
                   >

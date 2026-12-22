@@ -18,12 +18,15 @@ import StudioGuides from "./components/StudioGuides";
 import CrosshairCursor from "./components/CrosshairCursor";
 import MobileDock from "./components/MobileDock";
 import ResumeModal from "./components/ResumeModal";
+import Services from "./components/Services";
+import ClickReticle from "./components/ClickReticle";
 
 export default function App() {
   const [heroReady, setHeroReady] = useState(false);
   const [guidesOn, setGuidesOn] = useState(false);
   const [workFilterReq, setWorkFilterReq] = useState(null);
   const [motionFilterReq, setMotionFilterReq] = useState(null);
+  const [contactTopicReq, setContactTopicReq] = useState(null);
   const [resumeOpen, setResumeOpen] = useState(false);
   const [resumeOpenerEl, setResumeOpenerEl] = useState(null);
   const prevHashRef = useRef(
@@ -86,6 +89,8 @@ export default function App() {
       setWorkFilterReq({ filter, nonce });
     } else if (sectionId === "motion" && filter) {
       setMotionFilterReq({ filter, nonce });
+    } else if (sectionId === "contact" && filter) {
+      setContactTopicReq({ topic: filter, nonce });
     }
 
     const nextHash = `#${sectionId}`;
@@ -109,13 +114,17 @@ export default function App() {
       <Loader onComplete={handleLoaderComplete} />
       <StudioGuides visible={guidesOn} />
       <CrosshairCursor />
+      <ClickReticle />
       <Nav
         guidesOn={guidesOn}
         onToggleGuides={() => setGuidesOn((prev) => !prev)}
         onOpenResume={handleOpenResume}
       />
       <main className="flex-1">
-        <Hero ready={heroReady} />
+        <Hero
+          ready={heroReady}
+          onBookFreelance={(topic) => handleJumpSection("contact", topic)}
+        />
         <Marquee onJumpSection={handleJumpSection} />
         <WorkGrid externalFilter={workFilterReq} />
         <MotionGrid externalFilter={motionFilterReq} />
@@ -126,7 +135,13 @@ export default function App() {
           <Education />
         </div>
         <AlsoBuilt />
-        <Contact onOpenResume={handleOpenResume} />
+        <Services
+          onBookService={(topic) => handleJumpSection("contact", topic)}
+        />
+        <Contact
+          onOpenResume={handleOpenResume}
+          externalTopicReq={contactTopicReq}
+        />
       </main>
       <Footer />
       <MobileDock />

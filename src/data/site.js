@@ -12,14 +12,15 @@ export const site = {
     href: "/resume.pdf",
   },
   hero: {
-    statusChip: "CHANDIGARH, INDIA // OPEN FOR ROLES",
+    statusChip: "CHANDIGARH, INDIA // FREELANCE & ROLES",
     nameLines: ["ANKIT SINGH", "RAWAT"],
     roleLabel: "GRAPHIC DESIGNER",
     secondaryRoleLabel: "MERN STACK DEVELOPER",
     primaryCta: "VIEW WORK ↓",
     secondaryCta: "WATCH MOTION ↓",
+    freelanceCta: "BOOK FREELANCE ↗",
     introLine:
-      "Posters, motion graphics, and brand visuals in Photoshop, After Effects & Premiere Pro — plus MERN web builds.",
+      "Freelance posters, motion reels & brand visuals in Photoshop, After Effects & Premiere Pro — plus MERN web builds.",
   },
   portrait: {
     alt: "Ankit Singh Rawat illustrated designer portrait",
@@ -99,8 +100,47 @@ export const site = {
     number: "03",
     title: "ABOUT",
     paragraph:
-      "I'm a Graphic Designer from Chandigarh with a growing focus on motion graphics and full-stack web development. Alongside my recent practice work in Photoshop, Illustrator, After Effects, and Premiere Pro—from posters and social creatives to short motion edits—I also build responsive web apps using the MERN stack.",
+      "I'm a Chandigarh-based Freelance Graphic Designer & MERN Stack Developer taking on client commissions and team roles. From posters, packaging mockups, and social campaigns in Photoshop & Illustrator to reels in After Effects & Premiere Pro—plus custom React & MERN web apps.",
     toolsBox: ["PHOTOSHOP", "ILLUSTRATOR", "AFTER EFFECTS", "PREMIERE PRO"],
+  },
+  services: {
+    eyebrow: "FREELANCE // AVAILABLE FOR PROJECTS",
+    availability: "REMOTE & CHANDIGARH // FAST TURNAROUND",
+    ctaLabel: "BOOK THIS ↗",
+    items: [
+      {
+        code: "01",
+        title: "POSTERS & AD CREATIVES",
+        tools: "PHOTOSHOP • ILLUSTRATOR",
+        topic: "POSTER / BRANDING",
+        description:
+          "Product ads, campaign key visuals, thumbnails & print-ready posters designed to stand out.",
+      },
+      {
+        code: "02",
+        title: "MOTION REELS & EDITS",
+        tools: "AFTER EFFECTS • PREMIERE PRO",
+        topic: "MOTION REEL",
+        description:
+          "UI animations, kinetic typography, promo edits & crisp short-form motion reels.",
+      },
+      {
+        code: "03",
+        title: "BRAND MOCKUPS & KITS",
+        tools: "PHOTOSHOP • FIGMA • CANVA",
+        topic: "POSTER / BRANDING",
+        description:
+          "Can & packaging mockups, social media templates & clean visual brand assets.",
+      },
+      {
+        code: "04",
+        title: "CUSTOM WEB & MERN APPS",
+        tools: "REACT • NODE • MONGODB",
+        topic: "MERN WEB APP",
+        description:
+          "Responsive portfolios, landing pages & full-stack portals with bold custom UI.",
+      },
+    ],
   },
   skills: {
     number: "04",
@@ -246,6 +286,7 @@ export const site = {
     eyebrow: "STUDIO DISPATCH DESK",
     email: "ankit.codesign@gmail.com",
     topics: [
+      "FREELANCE PROJECT",
       "POSTER / BRANDING",
       "MOTION REEL",
       "MERN WEB APP",

@@ -278,9 +278,9 @@ export default function MotionGrid({ externalFilter }) {
                     type="button"
                     aria-pressed={active}
                     onClick={() => handleSelectFilter(chip.label)}
-                    className={`px-3 min-h-[44px] inline-flex items-center gap-1.5 border-2 border-ink text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] cursor-pointer ${
+                    className={`tab-wipe px-3 min-h-[44px] inline-flex items-center gap-1.5 border-2 border-ink text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] cursor-pointer ${
                       active
-                        ? "bg-accent text-ink shadow-[3px_3px_0_#0A0A0A]"
+                        ? "is-active bg-accent text-ink shadow-[3px_3px_0_#0A0A0A]"
                         : "bg-paper hover:bg-soft text-ink"
                     }`}
                   >

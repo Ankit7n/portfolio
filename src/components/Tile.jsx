@@ -27,10 +27,12 @@ export default function Tile({
   const inViewportRef = useRef(false);
   const activeIntentRef = useRef(false);
   const [isPlaying, setIsPlaying] = useState(false);
+  const [isBuffering, setIsBuffering] = useState(false);
   const [previewProgress, setPreviewProgress] = useState(0);
   const [previewMode, setPreviewMode] = useState("none"); // "auto" | "hover" | "none"
   const [showBefore, setShowBefore] = useState(false);
   const [switchingToSrc, setSwitchingToSrc] = useState("");
+  const [loadedSrc, setLoadedSrc] = useState("");
   const [mobileSpotlit, setMobileSpotlit] = useState(false);
 
   const hasBefore =
@@ -108,26 +110,39 @@ export default function Tile({
       video.load();
     }
 
+    if (video.readyState < 3) {
+      setIsBuffering(true);
+    }
+
     const playPromise = video.play();
     if (playPromise && typeof playPromise.then === "function") {
       playPromise
         .then(() => {
+          setIsBuffering(false);
           if (activeIntentRef.current) {
             setIsPlaying(true);
           }
         })
         .catch(() => {
           if (!activeIntentRef.current) {
+            setIsBuffering(false);
             setIsPlaying(false);
             return;
           }
           video.load();
           video
             .play()
-            .then(() => setIsPlaying(true))
-            .catch(() => setIsPlaying(false));
+            .then(() => {
+              setIsBuffering(false);
+              setIsPlaying(true);
+            })
+            .catch(() => {
+              setIsBuffering(false);
+              setIsPlaying(false);
+            });
         });
     } else {
+      setIsBuffering(false);
       setIsPlaying(true);
     }
   }
@@ -143,6 +158,7 @@ export default function Tile({
         // Ignore if media was evicted while in background
       }
     }
+    setIsBuffering(false);
     setIsPlaying(false);
   }
 
@@ -250,16 +266,25 @@ export default function Tile({
     ? `${num} / ${item.category} / ${item.tools}`
     : `${num} / ${item.title} / ${item.tools}`;
   const showCardLoader = Boolean(hasBefore && switchingToSrc && switchingToSrc === imgSrc);
+  const showBlueprintSkeleton = Boolean(
+    imgSrc && !showCardLoader && loadedSrc !== imgSrc
+  );
 
   useLayoutEffect(() => {
-    if (!switchingToSrc || switchingToSrc !== imgSrc) return;
+    if (!imgSrc) return;
     if (cardImgRef.current?.complete && cardImgRef.current?.naturalWidth > 0) {
-      setSwitchingToSrc("");
+      setLoadedSrc(imgSrc);
+      if (switchingToSrc === imgSrc) {
+        setSwitchingToSrc("");
+      }
     }
   }, [imgSrc, switchingToSrc]);
 
   return (
-    <article className="group w-full bg-paper brutal-box brutal-box-interactive overflow-hidden">
+    <article
+      className="group w-full bg-paper brutal-box brutal-box-interactive overflow-hidden card-filter-snap"
+      style={{ animationDelay: `${Math.min(index, 5) * 28}ms` }}
+    >
       <button
         ref={openBtnRef}
         type="button"
@@ -318,16 +343,65 @@ export default function Tile({
               alt={`${item.title}${showBefore ? " (Before)" : ""}`}
               width={imgWidth}
               height={imgHeight}
-              loading="lazy"
               decoding="async"
-              onLoad={() => setSwitchingToSrc("")}
-              onError={() => setSwitchingToSrc("")}
+              onLoad={() => {
+                setLoadedSrc(imgSrc);
+                setSwitchingToSrc("");
+              }}
+              onError={() => {
+                setLoadedSrc(imgSrc);
+                setSwitchingToSrc("");
+              }}
               className={`w-full h-full block max-w-full ${
                 useContain
                   ? "object-contain"
                   : "object-cover md:group-hover:scale-[1.04] motion-reduce:md:group-hover:scale-100"
-              } ${showCardLoader ? "opacity-0" : "opacity-100"}`}
+              } ${showCardLoader || showBlueprintSkeleton ? "opacity-0" : "opacity-100"}`}
             />
+          )}
+
+          {showBlueprintSkeleton && (
+            <div
+              role="status"
+              aria-live="polite"
+              aria-label={`Loading ${item.title}`}
+              className="card-blueprint-skeleton absolute inset-0 z-10 bg-soft overflow-hidden pointer-events-none"
+              style={{
+                backgroundImage:
+                  "linear-gradient(to right, rgba(10, 10, 10, 0.08) 1px, transparent 1px), linear-gradient(to bottom, rgba(10, 10, 10, 0.08) 1px, transparent 1px)",
+                backgroundSize: "20px 20px",
+              }}
+            >
+              <div
+                aria-hidden="true"
+                className="media-scan-line absolute inset-x-0 h-[3px] bg-accent border-y border-ink/25"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute top-2.5 left-2.5 w-3 h-3 border-t-2 border-l-2 border-ink"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute top-2.5 right-2.5 w-3 h-3 border-t-2 border-r-2 border-ink"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-2.5 left-2.5 w-3 h-3 border-b-2 border-l-2 border-ink"
+              />
+              <span
+                aria-hidden="true"
+                className="absolute bottom-2.5 right-2.5 w-3 h-3 border-b-2 border-r-2 border-ink"
+              />
+              <div className="absolute bottom-3 left-3 bg-paper border-2 border-ink px-2 py-1 inline-flex items-center gap-1.5 shadow-[2px_2px_0_#0A0A0A]">
+                <span
+                  aria-hidden="true"
+                  className="w-2 h-2 bg-accent border border-ink blink-step shrink-0"
+                />
+                <span className="text-[9px] font-bold uppercase tracking-[0.12em] text-ink">
+                  SYNCING // {num}
+                </span>
+              </div>
+            </div>
           )}
 
           {showCardLoader && (
@@ -355,8 +429,19 @@ export default function Tile({
               playsInline
               preload="none"
               aria-hidden="true"
-              onPlaying={() => setIsPlaying(true)}
+              onPlaying={() => {
+                setIsBuffering(false);
+                setIsPlaying(true);
+              }}
+              onCanPlay={() => setIsBuffering(false)}
+              onWaiting={() => {
+                if (activeIntentRef.current) setIsBuffering(true);
+              }}
               onPause={() => setIsPlaying(false)}
+              onError={() => {
+                setIsBuffering(false);
+                setIsPlaying(false);
+              }}
               onTimeUpdate={(event) => {
                 const vid = event.currentTarget;
                 if (vid.duration > 0) {
@@ -367,6 +452,20 @@ export default function Tile({
                 isPlaying ? "opacity-100" : "opacity-0 pointer-events-none"
               }`}
             />
+          )}
+
+          {isMotion && isBuffering && !isPlaying && (
+            <span
+              role="status"
+              aria-live="polite"
+              className="absolute top-2.5 left-2.5 bg-accent text-ink border-2 border-ink px-2 py-0.5 text-[10px] font-bold uppercase tracking-[0.1em] inline-flex items-center gap-1.5 shadow-[2px_2px_0_#0A0A0A] pointer-events-none"
+            >
+              <span
+                aria-hidden="true"
+                className="w-2 h-2 bg-ink blink-step shrink-0"
+              />
+              <span>BUFFERING...</span>
+            </span>
           )}
 
           {isMotion && isPlaying && (

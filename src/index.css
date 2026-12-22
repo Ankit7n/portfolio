@@ -638,6 +638,115 @@
   animation: hero-orbit-spin 1.4s steps(4, end) infinite;
 }
 
+@keyframes reticle-burst {
+  0% {
+    opacity: 1;
+    transform: scale(0.45);
+  }
+  65% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+@keyframes reticle-tag-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  25% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(-6px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes tab-shutter-wipe {
+  0% {
+    background-color: var(--color-ink);
+    color: var(--color-accent);
+    transform: translate(2px, 2px);
+  }
+  45% {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+    transform: translate(-1px, -1px);
+  }
+  100% {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+    transform: translate(0, 0);
+  }
+}
+
+@keyframes tab-shutter-wipe-dark {
+  0% {
+    background-color: var(--color-accent);
+    color: var(--color-ink);
+    transform: translate(2px, 2px);
+  }
+  50% {
+    background-color: var(--color-ink);
+    color: var(--color-accent);
+    transform: translate(-1px, -1px);
+  }
+  100% {
+    background-color: var(--color-ink);
+    color: var(--color-accent);
+    transform: translate(0, 0);
+  }
+}
+
+.reticle-burst {
+  animation: reticle-burst 340ms steps(5, end) forwards;
+}
+
+.reticle-tag-pop {
+  animation: reticle-tag-pop 340ms steps(5, end) forwards;
+}
+
+.tab-wipe {
+  transition: transform 80ms steps(2, end), background-color 80ms steps(2, end);
+}
+
+.tab-wipe:not(:disabled):active {
+  transform: translate(2px, 2px);
+}
+
+.tab-wipe.is-active {
+  animation: tab-shutter-wipe 180ms steps(4, end) both;
+}
+
+.tab-wipe-dark.is-active {
+  animation: tab-shutter-wipe-dark 180ms steps(4, end) both;
+}
+
+@keyframes card-filter-snap {
+  0% {
+    opacity: 0.65;
+    transform: translateY(8px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card-filter-snap {
+  animation: card-filter-snap 170ms steps(4, end) both;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track,
   .blink-step,
@@ -666,7 +775,12 @@
   .error-jolt,
   .media-scan-line,
   .media-progress-bar,
-  .media-reticle-spin {
+  .media-reticle-spin,
+  .reticle-burst,
+  .reticle-tag-pop,
+  .tab-wipe.is-active,
+  .tab-wipe-dark.is-active,
+  .card-filter-snap {
     animation: none;
   }
 

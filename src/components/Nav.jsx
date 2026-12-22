@@ -79,9 +79,9 @@ export default function Nav({ guidesOn = false, onToggleGuides, onOpenResume }) 
                 key={item.href}
                 href={item.href}
                 aria-current={isActive ? "location" : undefined}
-                className={`text-xs font-bold tracking-[0.12em] uppercase text-ink min-h-[44px] px-2 lg:px-2.5 inline-flex items-center border-2 ${
+                className={`tab-wipe text-xs font-bold tracking-[0.12em] uppercase text-ink min-h-[44px] px-2 lg:px-2.5 inline-flex items-center border-2 ${
                   isActive
-                    ? "bg-accent border-ink shadow-[2px_2px_0_#0A0A0A]"
+                    ? "is-active bg-accent border-ink shadow-[2px_2px_0_#0A0A0A]"
                     : "border-transparent hover:bg-accent"
                 }`}
               >

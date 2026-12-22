@@ -7,7 +7,7 @@ import HeroOrbitalPortrait from "./HeroOrbitalPortrait";
 
 const DECODE_GLYPHS = ["#", "/", "X", "0", "1", "A", "R", "*"];
 
-export default function Hero({ ready = true }) {
+export default function Hero({ ready = true, onBookFreelance }) {
   const {
     statusChip,
     nameLines,
@@ -15,6 +15,7 @@ export default function Hero({ ready = true }) {
     introLine,
     primaryCta,
     secondaryCta,
+    freelanceCta,
   } = site.hero;
   const fullName = nameLines.join(" ");
   const [cutoutHovered, setCutoutHovered] = useState(false);
@@ -326,6 +327,15 @@ export default function Hero({ ready = true }) {
                 >
                   {secondaryCta}
                 </a>
+                {freelanceCta && (
+                  <button
+                    type="button"
+                    onClick={() => onBookFreelance?.("FREELANCE PROJECT")}
+                    className="tab-wipe bg-accent text-ink hover:bg-paper text-xs font-bold tracking-[0.12em] uppercase px-5 min-h-[44px] inline-flex items-center brutal-box brutal-box-interactive cursor-pointer"
+                  >
+                    {freelanceCta}
+                  </button>
+                )}
               </div>
             </div>
 
